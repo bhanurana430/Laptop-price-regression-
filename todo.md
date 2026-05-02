@@ -1,44 +1,39 @@
 1. Problem framing
-    - Regression: Price prediction
-    - Target: price
-    - Sucess metrics: RMSE, R2, MAE
 
 2. EDA
-    - Load CSV
-    - Inspect data: Shape, Type, Format, Missing, etc
-    - Numeric data vs Categorical data
-    - Target Distribution
-    - Correlation heatmap for numericals
-    - box plots of price, grouped by key categoricals
+    - Shape, types, missing
+    - Target distribution + outliers
+    - Numeric vs categorical breakdown
+    - Correlation heatmap
+    - Boxplots of price by categoricals
+    - Scatter plots: price vs numerics
 
-3. Data preprocessing
-    - Numeric data: Impute missing values, Scaling
-    - Categorical: Impute missing values, Encoding
-    - Log transform price(if needed)
-    - build a SKlearn pipeline for all transformations
+2.1 Feature engineering part 1
 
-4. Feature engineering
-    - Try building valuable features. Eg - CPU gen from name strings
+3. Train/Test split 
 
-5. Modeling
-    - Baseline model: DummyRegressor
-    - Linear: Linear regressor
-    - regularized: Ridge/Lasso regressor
-    - tree: Decisiontree regressor
-    - Ensemble: Random Forest regressor
-    - Boosting: XG boost, Gradient boost
+4. Preprocessing (fit on train only, via pipeline)
+    - Impute, scale numerics
+    - Impute, encode categoricals
+    - Log-transform price if right-skewed
 
-6. Model evaluation and Selection
-    - train test val spilt
-    - cross validation
-    - residual plots
-    - learning curves
+5. Feature engineering part 2
+    - CPU gen from name, etc.
 
-7. Hyperparameter tunning
-    - Grid and random search
+6. Feature selection
+    - Drop high-correlation pairs
+    - Drop near-zero variance
 
-8. Interpretation and Insights
-    - Feature importances from tree-based model
-    - SHAP values (stretch goal) — which features drive price up/down?
-    - Answer: "Which specs matter most for pricing?"
+7. Modeling (all with 5-fold CV on train)
+    - Dummy → Linear → Ridge/Lasso → Tree → RF → XGBoost
 
+8. Hyperparameter tuning (top 2-3 models)
+
+9. Final evaluation on test set
+    - RMSE, R2, MAE
+    - Residual plots
+    - Learning curves
+
+10. Interpretation
+    - Feature importances
+    - SHAP (stretch)
